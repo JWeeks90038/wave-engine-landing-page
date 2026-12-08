@@ -10,6 +10,13 @@ const validArchive = (id, path) => typeof path === "string" &&
 const validCover = (id, path) => validId(id) && typeof path === "string" &&
   new RegExp(`^musicAlbums/${id}/[a-zA-Z0-9_-]{1,128}/cover$`).test(path);
 
+function displayTitles(album) {
+  const names = album.displayTitles;
+  return Array.isArray(names) && names.length === album.songTitles.length &&
+    names.every((name) => typeof name === "string" && name.trim().length > 0 && name.length <= 160) ?
+    names.map((name) => name.trim()) : album.songTitles;
+}
+
 function availableAlbum(id, album) {
   return validId(id) && album && album.published === true &&
     typeof album.title === "string" && album.title.trim().length > 0 && album.title.length <= 160 &&
@@ -40,7 +47,7 @@ function createHandler({ database = music.database, bucket = music.bucket, payme
         const snapshot = await db.collection("musicAlbums").where("published", "==", true).get();
         const albums = snapshot.docs.filter((doc) => availableAlbum(doc.id, doc.data())).map((doc) => {
           const album = doc.data();
-          return { id: doc.id, title: album.title, priceCents: album.priceCents, songTitles: album.songTitles,
+          return { id: doc.id, title: album.title, priceCents: album.priceCents,           songTitles: displayTitles(album),
             hasCover: validCover(doc.id, album.coverPath) };
         }).sort((a, b) => a.title.localeCompare(b.title));
         return sendJson(response, 200, { albums });

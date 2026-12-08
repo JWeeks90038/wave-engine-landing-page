@@ -37,8 +37,10 @@ service cloud.firestore {
       }
       function validAlbum() {
         let data = request.resource.data;
-        return data.keys().hasOnly(['title', 'priceCents', 'songTitles', 'archivePath', 'coverPath', 'published',
-          'createdAt', 'updatedAt', 'createdBy'])
+        return data.keys().hasOnly(['title', 'priceCents',         'songTitles', 'displayTitles', 'archivePath', 'coverPath',
+                  'published', 'createdAt', 'updatedAt', 'createdBy'])
+                  && (!data.keys().hasAny(['displayTitles']) || (data.displayTitles is list
+                    && data.displayTitles.size() == data.songTitles.size()))
           && data.title is string && data.title.size() > 0 && data.title.size() <= 160
           && data.priceCents is int && data.priceCents >= 50 && data.priceCents <= 10000
           && data.songTitles is list && data.songTitles.size() >= 1 && data.songTitles.size() <= 20

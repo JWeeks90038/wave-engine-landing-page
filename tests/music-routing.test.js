@@ -263,7 +263,7 @@ test("music admin accumulates song selections and adds them to an existing album
 test("album listing renders uploaded cover artwork", async () => {
   const nodes = new Map();
   const element = (tag) => ({
-    tag, children: [], addEventListener() {},
+    tag, children: [], addEventListener() {}, setAttribute() {},
     append(...children) { this.children.push(...children); },
     replaceChildren(...children) { this.children = children; }
   });

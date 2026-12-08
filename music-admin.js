@@ -25,6 +25,8 @@ const formats = {
 let auth, db, storage, editing = null, busy = false;
 let editingAlbum = null;
 let albumFiles = [];
+let displayNames = {};
+const albumSongNames = document.querySelector("#album-song-names");
 let previewUrls = [];
 
 function show(message) { status.textContent = message; }
@@ -121,14 +123,41 @@ function resetAlbum() {
   editingAlbum = null;
   albumForm.reset();
   albumFiles = [];
+  displayNames = {};
   renderAlbumFiles();
   document.querySelector("#album-editor-title").textContent = "New album";
+}
+function albumDisplayTitles(album) {
+  const names = album.displayTitles;
+  return Array.isArray(names) && names.length === album.songTitles.length ? names : album.songTitles;
+}
+function renderSongNames() {
+  const replacing = albumForm.elements.replaceSongs.checked;
+  const base = editingAlbum && !replacing ? editingAlbum.songTitles : [];
+  const added = albumFiles.length ? validateAlbumFiles(albumFiles) : [];
+  const titles = [...base, ...added.filter((title) => !base.includes(title))];
+  albumSongNames.replaceChildren();
+  if (!titles.length) return;
+  albumSongNames.append(Object.assign(document.createElement("p"), {
+    textContent: "Song names shown on the music page (the files are not renamed):"
+  }));
+  for (const fileTitle of titles) {
+    const label = document.createElement("label");
+    label.append(Object.assign(document.createElement("span"), { textContent: `${fileTitle} ` }));
+    const input = document.createElement("input");
+    input.maxLength = 160;
+    input.value = displayNames[fileTitle] ?? fileTitle;
+    input.addEventListener("input", () => { displayNames[fileTitle] = input.value; });
+    label.append(input);
+    albumSongNames.append(label);
+  }
 }
 function renderAlbumFiles() {
   albumFileList.replaceChildren();
   albumSelectedFiles.textContent = albumFiles.length ?
     `${albumFiles.length} new file${albumFiles.length === 1 ? "" : "s"} selected (${validateAlbumFiles(albumFiles).length} songs).` :
     "No new song files selected.";
+  renderSongNames();
   for (const [index, file] of albumFiles.entries()) {
     const row = document.createElement("div");
     const name = document.createElement("span");
@@ -153,13 +182,15 @@ async function loadAlbums() {
     const info = document.createElement("p");
     info.textContent = `${album.published ? "Published" : "Unpublished"} · ${album.songTitles.length} songs · $${(album.priceCents / 100).toFixed(2)}`;
     const songs = document.createElement("p");
-    songs.textContent = album.songTitles.join(", ");
+    songs.textContent = albumDisplayTitles(album).join(", ");
     const actions = document.createElement("div");
     actions.className = "music-actions";
     actions.append(action("Edit", () => {
       editingAlbum = album;
       albumForm.reset();
       albumFiles = [];
+      displayNames = {};
+      album.songTitles.forEach((fileTitle, index) => { displayNames[fileTitle] = albumDisplayTitles(album)[index]; });
       renderAlbumFiles();
       albumForm.elements.title.value = album.title;
       albumForm.elements.price.value = (album.priceCents / 100).toFixed(2);
@@ -279,6 +310,10 @@ albumForm.elements.songs.addEventListener("change", () => {
   } catch (error) { show(error.message); }
 });
 
+albumForm.addEventListener("change", (event) => {
+  if (event.target === albumForm.elements.replaceSongs) renderSongNames();
+});
+
 albumForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (busy) return;
@@ -335,8 +370,10 @@ albumForm.addEventListener("submit", async (event) => {
       await upload(coverPath, cover, "cover");
       uploaded.push(coverPath);
     }
+    const displayTitles = songTitles.map((fileTitle) => (displayNames[fileTitle] ?? fileTitle).trim() || fileTitle);
+    if (displayTitles.some((name) => name.length > 160)) throw new Error("Song names must be 160 characters or fewer.");
     await setDoc(target, {
-      title, priceCents, songTitles, archivePath, published: albumForm.elements.published.checked,
+      title, priceCents, songTitles, displayTitles, archivePath, published: albumForm.elements.published.checked,
       ...(coverPath ? { coverPath } : {}),
       createdAt: editingAlbum ? editingAlbum.createdAt : serverTimestamp(),
       createdBy: editingAlbum ? editingAlbum.createdBy : auth.currentUser.uid,

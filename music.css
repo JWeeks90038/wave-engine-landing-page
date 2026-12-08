@@ -52,6 +52,8 @@
 .music-details h3 { margin: 0; color: #fff; font-family: "Archivo", sans-serif; font-size: clamp(1.25rem, 2.5vw, 1.65rem); }
 .music-details p { color: #c4d2e8; line-height: 1.6; }
 .music-meta { font-size: 0.9rem; }
+.music-song-list { margin: 0.9rem 0 0; padding-left: 1.4rem; color: #c4d2e8; line-height: 1.7; }
+.music-song-list[hidden] { display: none; }
 .music-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 .music-actions .cta-button {
   min-height: 44px;
