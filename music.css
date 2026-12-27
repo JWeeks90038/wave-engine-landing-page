@@ -3,17 +3,11 @@
     radial-gradient(circle at top right, rgba(49, 102, 178, 0.18), transparent 45%),
     var(--surface);
 }
-.music-library-intro { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
-.music-library-intro .eyebrow {
-  padding-inline: 0.5rem;
-  letter-spacing: 0;
-}
-.music-library-intro h1 {
+.music-library h1 {
   margin: 0.6rem 0;
   font-family: "Archivo", sans-serif;
   font-size: clamp(1.7rem, 4vw, 2.7rem);
 }
-.music-library-intro > p:last-child { margin: 0; color: var(--muted); line-height: 1.6; }
 .music-library > p { color: var(--muted); line-height: 1.6; }
 .music-tracks { display: grid; gap: 1.15rem; }
 .music-albums { margin-top: 2rem; }
