@@ -19,6 +19,9 @@ server/.env.*
 !.env.example
 !server/.env.example
 
+# Large original videos (the site serves compressed copies from Images/optimized)
+Images/videos/
+
 # Local credit/payment store
 server/data/*.json
 node_modules/
