@@ -1,3 +1,12 @@
+.brand-link:has(.veteran-badge), .home-welcome:has(.veteran-badge) { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+/* Negative margins let the badge use the navbar padding without making the navbar taller. */
+.veteran-badge { flex: none; width: auto; height: 40px; margin-block: -10px; }
+@media (max-width: 400px) {
+  .brand-link:has(.veteran-badge) { gap: .4rem; font-size: .75rem; letter-spacing: .08em; }
+  .home-welcome:has(.veteran-badge) { gap: .4rem; font-size: .8rem; }
+  .veteran-badge { height: 30px; margin-block: -5px; }
+  .site-nav.mobile-nav-ready:has(.veteran-badge) { flex-wrap: nowrap; }
+}
 .mobile-nav-toggle { display: none; }
 .mobile-nav-backdrop[hidden] { display: none; }
 
