@@ -12,7 +12,7 @@ const products = [
   {
     id: "freedom 1",
     name: "FREEDOM UNFILTERED - Jones Edition",
-    description: "Our flagship tee. A small left-chest wordmark meets a bold eagle-inspired back design.",
+    description: "Defiance runs deep. Freedom runs deeper. Inspired by legendary American naval hero John Paul Jones, this flagship tee carries his fearless spirit and historic words on a bold, commanding back design. Crafted on the ultra-soft Next Level 6210 with a modern, flattering fit and premium DTF printing built for lasting impact. Never surrender. Live Unfiltered.",
     stripePriceId: "price_1UdJoFI1ucU6ficLNv2OpOsZ",
     previewPrice: 2999,
     currency: "usd",
@@ -31,7 +31,7 @@ const products = [
   {
     id: "freedom 2",
     name: "FREEDOM UNFILTERED - Henry Edition",
-    description: "A distinct take on the American spirit, made for everyday expression.",
+    description: "Liberty isn't given. It's defended. Inspired by founding patriot Patrick Henry, this statement tee carries his revolutionary spirit and timeless words on a bold, powerful back design. Crafted on the ultra-soft Next Level 6210 with a modern, flattering fit and premium DTF printing built for lasting impact. Stand for freedom. Live Unfiltered.",
     stripePriceId: "price_1UdJpQI1ucU6ficLQKwj9UYD",
     previewPrice: 2999,
     currency: "usd",
