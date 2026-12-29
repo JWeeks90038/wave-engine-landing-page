@@ -668,7 +668,8 @@ main {
   border-radius: 18px;
 }
 
-.youtube-card iframe {
+.youtube-card iframe,
+.facebook-card iframe {
   display: block;
   width: min(100%, 315px);
   aspect-ratio: 9 / 16;
