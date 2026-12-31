@@ -15,6 +15,11 @@
   animation: intro-exit 3s ease-in forwards;
 }
 
+.site-intro:not(.is-playing),
+.site-intro:not(.is-playing) * {
+  animation-play-state: paused !important;
+}
+
 .site-intro::before,
 .site-intro::after {
   content: "";

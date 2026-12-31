@@ -7,15 +7,20 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const source = fs.readFileSync(path.join(root, "intro.js"), "utf8");
 
-function visit({ storage = new Map(), reducedMotion = false, storageBlocked = false } = {}) {
+function visit({ storage = new Map(), reducedMotion = false, storageBlocked = false, home = false } = {}) {
   const elements = [];
   const timers = [];
+  const frames = [];
   const warnings = [];
   const document = {
-    body: { append(element) { elements.push(element); } },
+    documentElement: {
+      dataset: home ? { intro: "every-visit" } : {},
+      append(element) { elements.push(element); }
+    },
     dispatchEvent() {},
     createElement() {
       return {
+        classList: { add() {} },
         setAttribute(name, value) { this[name] = value; },
         remove() { this.removed = true; }
       };
@@ -30,12 +35,17 @@ function visit({ storage = new Map(), reducedMotion = false, storageBlocked = fa
       },
       setItem(key, value) { storage.set(key, value); }
     },
-    setTimeout(callback, delay) { timers.push({ callback, delay }); }
+    setTimeout(callback, delay) { timers.push({ callback, delay }); },
+    requestAnimationFrame(callback) { frames.push(callback); }
   };
   vm.runInNewContext(source, {
     document, window, Event, console: { warn: (...args) => warnings.push(args) }
   });
-  return { elements, timers, warnings };
+  let now = 0;
+  const paint = (interval = 16, limit = Infinity) => {
+    for (let i = 0; i < limit && frames.length; i += 1) frames.shift()(now += interval);
+  };
+  return { elements, timers, warnings, paint };
 }
 
 test("intro appears once per tab and is removed after three seconds", () => {
@@ -44,9 +54,20 @@ test("intro appears once per tab and is removed after three seconds", () => {
   assert.equal(first.elements.length, 1);
   assert.equal(first.elements[0].className, "site-intro");
   assert.equal(first.elements[0]["aria-hidden"], "true");
+  assert.equal(first.timers.length, 0, "countdown waits until the intro is on screen");
+  first.paint(1000, 3);
+  assert.equal(first.timers.length, 0, "stalled frames do not start the countdown");
+  first.paint();
   assert.equal(first.timers[0].delay, 3000);
   first.timers[0].callback();
   assert.equal(first.elements[0].removed, true);
+  assert.equal(visit({ storage }).elements.length, 0);
+});
+
+test("home page replays the intro on every load", () => {
+  const storage = new Map();
+  assert.equal(visit({ storage, home: true }).elements.length, 1);
+  assert.equal(visit({ storage, home: true }).elements.length, 1);
   assert.equal(visit({ storage }).elements.length, 0);
 });
 
@@ -63,6 +84,6 @@ test("main public pages include the intro assets", () => {
   for (const page of ["index.html", "music.html", "apparel.html", "about.html", "contact.html", "blog.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.match(html, /href="intro\.css"/, page);
-    assert.match(html, /defer src="intro\.js"/, page);
+    assert.match(html, /<script src="intro\.js">/, page);
   }
 });

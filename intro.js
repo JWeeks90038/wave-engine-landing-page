@@ -1,8 +1,11 @@
 (() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  // The home page replays the intro on every load; other pages show it once per tab.
+  const everyVisit = document.documentElement.dataset.intro === "every-visit";
+
   try {
-    if (window.sessionStorage.getItem("wave-engine-intro-seen")) return;
+    if (!everyVisit && window.sessionStorage.getItem("wave-engine-intro-seen")) return;
     window.sessionStorage.setItem("wave-engine-intro-seen", "true");
   } catch (error) {
     console.warn("Unable to save intro preference:", error);
@@ -24,9 +27,28 @@
       <div class="site-intro-progress"><span></span></div>
     </div>
   `;
-  document.body.append(intro);
-  window.setTimeout(() => {
-    intro.remove();
-    document.dispatchEvent(new Event("wave-intro-done"));
-  }, 3000);
+  // This script runs in <head> so the intro covers the page from its first frame.
+  document.documentElement.append(intro);
+
+  // Start the 3 seconds only once the screen is drawing smoothly. Browsers render
+  // no frames while preloading or in a background tab, and often stall while first
+  // drawing the page, which would otherwise eat into the visible intro.
+  let firstFrame;
+  let previousFrame;
+  let smoothFrames = 0;
+  const waitForScreen = (now) => {
+    if (firstFrame === undefined) firstFrame = now;
+    smoothFrames = now - previousFrame < 100 ? smoothFrames + 1 : 0;
+    previousFrame = now;
+    if (smoothFrames < 10 && now - firstFrame < 4000) {
+      window.requestAnimationFrame(waitForScreen);
+      return;
+    }
+    intro.classList.add("is-playing");
+    window.setTimeout(() => {
+      intro.remove();
+      document.dispatchEvent(new Event("wave-intro-done"));
+    }, 3000);
+  };
+  window.requestAnimationFrame(waitForScreen);
 })();
