@@ -58,6 +58,23 @@ test("sitemap URLs match the pages' clean canonical URLs", () => {
   }
 });
 
+test("structured data parses and advertised video files exist", () => {
+  const assets = [];
+  for (const file of pages) {
+    const html = fs.readFileSync(path.join(root, file), "utf8");
+    for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const data = JSON.parse(json);
+      for (const node of data["@graph"] || [data]) {
+        if (node["@type"] === "VideoObject") assets.push(node.contentUrl, node.thumbnailUrl);
+      }
+    }
+  }
+  const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  for (const [, url] of sitemap.matchAll(/<video:(?:content|thumbnail)_loc>([^<]+)</g)) assets.push(url);
+  assert.ok(assets.length);
+  for (const url of assets) assert.ok(fs.existsSync(path.join(root, new URL(url).pathname)), url);
+});
+
 test("robots advertises both sitemaps and permits search crawlers", () => {
   const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
   assert.match(robots, /User-agent:\s*\*\s*\r?\nAllow:\s*\/\s*(?:\r?\n|$)/i);

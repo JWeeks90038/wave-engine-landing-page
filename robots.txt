@@ -1,4 +1,5 @@
 # All crawlers, including search and AI search crawlers, may access public resources.
+# Plain-text site summary for AI assistants: https://waveenginemusic.com/llms.txt
 User-agent: *
 Allow: /
 

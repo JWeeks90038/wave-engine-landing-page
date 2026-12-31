@@ -50,6 +50,12 @@ Search and AI search crawlers remain permitted by the wildcard robots rule;
 robots.txt is not an access-control mechanism. Submit the sitemap in search
 engine webmaster tools and monitor indexing; inclusion is not guaranteed.
 
+Keep `llms.txt` (the plain-text summary for AI assistants) in step with the
+services and pages. When a featured video changes, update the home page
+`VideoObject` data and the video entries in `sitemap.xml`. The FAQ structured
+data on the About page must match its visible questions and answers.
+`jonas-weeks.html` is intentionally not linked from the site navigation.
+
 On small screens, primary navigation opens as an overlay. It can be dismissed
 with the menu button, the backdrop, or Escape; without JavaScript, the links
 remain available.

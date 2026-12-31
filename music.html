@@ -6,8 +6,12 @@
     <title>Wave Engine Music | Cinematic Motivational and Inspirational Soundtracks</title>
     <meta
       name="description"
-      content="Listen to Wave Engine music online and download available MP3 and WAV tracks."
+      content="Listen to The Patriot Collection, original patriotic and cinematic music from Wave Engine. Play free online and download available WAV tracks."
     />
+    <meta name="author" content="Jonas Weeks" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:site_name" content="Wave Engine Studio" />
+    <meta property="og:locale" content="en_US" />
     <meta
       name="keywords"
       content="Wave Engine music, cinematic motivational music, inspirational soundtracks, workout music, music downloads"
@@ -16,7 +20,7 @@
     <meta property="og:title" content="Wave Engine Studio | Cinematic Motivational and Inspirational Soundtracks" />
     <meta
       property="og:description"
-      content="Listen to Wave Engine music online and download available MP3 and WAV tracks."
+      content="Listen to Wave Engine music online and download available WAV tracks."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://waveenginemusic.com/music" />
@@ -51,6 +55,18 @@
     <link rel="stylesheet" href="music.css" />
     <script type="module" src="music.js"></script>
     <script type="module" src="music-albums.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": "https://waveenginemusic.com/music#webpage",
+        "url": "https://waveenginemusic.com/music",
+        "name": "The Patriot Collection",
+        "description": "Original patriotic and cinematic music from Wave Engine.",
+        "isPartOf": { "@id": "https://waveenginemusic.com/#website" },
+        "about": { "@type": "MusicGroup", "@id": "https://waveenginemusic.com/#music", "name": "Wave Engine" }
+      }
+    </script>
   </head>
   <body>
     <div class="page-shell">
@@ -121,7 +137,7 @@
       <main class="page-main">
         <section id="music-library" class="content-section music-library" aria-labelledby="wave-library-title">
           <h1 id="wave-library-title">The Patriot Collection</h1>
-          <p>The cinematic sound behind our videos. Play music for free. Purchase available Wave Engine MP3 and WAV files for personal listening. Commercial use requires a separate license.</p>
+          <p>The cinematic sound behind our videos. Play music for free. Purchase available Wave Engine WAV files for personal listening. Commercial use requires a separate license.</p>
           <p id="music-status" role="status" aria-live="polite">Loading the music library...</p>
           <div id="music-tracks" class="music-tracks"></div>
           <div class="music-albums" aria-labelledby="music-albums-title">

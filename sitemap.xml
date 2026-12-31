@@ -1,26 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://waveenginemusic.com/apparel</loc>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://waveenginemusic.com/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-31</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://waveenginemusic.com/Images/optimized/happy-250th-poster.jpg</video:thumbnail_loc>
+      <video:title>Happy 250th</video:title>
+      <video:description>A patriotic Wave Engine Studio video that received over 1 million views on Facebook within its first two weeks.</video:description>
+      <video:content_loc>https://waveenginemusic.com/Images/optimized/happy-250th.mp4</video:content_loc>
+      <video:duration>120</video:duration>
+      <video:publication_date>2026-12-31T11:04:59-08:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://waveenginemusic.com/Images/optimized/america-turn-it-up-poster.jpg</video:thumbnail_loc>
+      <video:title>More Than A Flag</video:title>
+      <video:description>A patriotic Wave Engine Studio video that received over 470,000 views on Facebook.</video:description>
+      <video:content_loc>https://waveenginemusic.com/Images/optimized/america-turn-it-up.mp4</video:content_loc>
+      <video:duration>73</video:duration>
+      <video:publication_date>2026-12-31T11:04:59-08:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://waveenginemusic.com/Images/optimized/eagle-of-the-free-poster.jpg</video:thumbnail_loc>
+      <video:title>Eagle Of The Free</video:title>
+      <video:description>A Wave Engine Studio video that received over 222,000 views on Facebook within its first two weeks.</video:description>
+      <video:content_loc>https://waveenginemusic.com/Images/optimized/eagle-of-the-free.mp4</video:content_loc>
+      <video:duration>82</video:duration>
+      <video:publication_date>2026-12-31T12:17:49-08:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://waveenginemusic.com/Images/optimized/remember-the-name-poster.jpg</video:thumbnail_loc>
+      <video:title>Remember The Name</video:title>
+      <video:description>A Wave Engine Studio John Wayne tribute video that received over 476,000 views on Facebook.</video:description>
+      <video:content_loc>https://waveenginemusic.com/Images/optimized/remember-the-name.mp4</video:content_loc>
+      <video:duration>74</video:duration>
+      <video:publication_date>2026-12-31T12:17:49-08:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://waveenginemusic.com/music</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://waveenginemusic.com/apparel</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://waveenginemusic.com/stream</loc>
   </url>
   <url>
     <loc>https://waveenginemusic.com/about</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://waveenginemusic.com/jonas-weeks</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://waveenginemusic.com/contact</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://waveenginemusic.com/blog</loc>

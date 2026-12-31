@@ -1,10 +1,12 @@
 /* TEAM */
-Wave Engine
+Developer & Creator: Jonas Weeks, Marine Corps Veteran
+Profile: https://waveenginemusic.com/jonas-weeks
+Studio: Wave Engine Studio (veteran-owned)
 Site: https://waveenginemusic.com
-Focus: cinematic gym music, workout music, motivational music
+Focus: custom cinematic videos and content, original music, Freedom Unfiltered apparel
 
 /* THANKS */
-Listeners, lifters, runners, and everyone training with Wave Engine.
+Viewers, listeners, customers, and everyone who shares our work.
 
 /* SITE */
 Built with HTML, CSS, and vanilla JavaScript.

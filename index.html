@@ -12,6 +12,10 @@
       name="keywords"
       content="Wave Engine Studio, custom video production, cinematic videos, business promo videos, event videos, family tribute videos, social media content, original music"
     />
+    <meta name="author" content="Jonas Weeks" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+    <meta property="og:site_name" content="Wave Engine Studio" />
+    <meta property="og:locale" content="en_US" />
     <link rel="canonical" href="https://waveenginemusic.com/" />
     <meta property="og:title" content="Wave Engine | Cinematic Videos Made For Your Story" />
     <meta
@@ -52,12 +56,108 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "MusicGroup",
-        "name": "Wave Engine",
-        "description": "Veteran-owned studio creating custom cinematic videos, content, and original music for businesses, events, families, and creators.",
-        "url": "https://waveenginemusic.com/",
-        "image": "https://waveenginemusic.com/Images/optimized/wave-engine-share-v2.jpg",
-        "genre": ["Cinematic Motivational Music", "Inspirational Soundtracks", "Workout Music"]
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://waveenginemusic.com/#website",
+            "url": "https://waveenginemusic.com/",
+            "name": "Wave Engine Studio",
+            "alternateName": "Wave Engine",
+            "inLanguage": "en-US",
+            "publisher": { "@id": "https://waveenginemusic.com/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://waveenginemusic.com/#organization",
+            "name": "Wave Engine Studio",
+            "alternateName": "Wave Engine",
+            "url": "https://waveenginemusic.com/",
+            "description": "Veteran-owned studio creating custom cinematic videos, content, and original music for businesses, events, families, and creators.",
+            "logo": "https://waveenginemusic.com/Images/optimized/wave-engine-banner.jpg",
+            "image": "https://waveenginemusic.com/Images/optimized/wave-engine-share-v2.jpg",
+            "email": "waveenginestudio@gmail.com",
+            "founder": {
+              "@type": "Person",
+              "@id": "https://waveenginemusic.com/jonas-weeks#person",
+              "name": "Jonas Weeks",
+              "url": "https://waveenginemusic.com/jonas-weeks"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "email": "waveenginestudio@gmail.com",
+              "url": "https://waveenginemusic.com/contact"
+            },
+            "knowsAbout": ["Custom video production", "Business promo videos", "Event highlight videos", "Family keepsake videos", "Tribute videos", "Social media video content", "Original music"],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Custom cinematic videos and content",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business and brand promo videos" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Event trailers and highlight films" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Wedding and celebration videos" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Family keepsake films" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tribute and memorial videos" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Social media reels and creator content" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Athlete and fitness highlight videos" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Music videos and artist promos" } }
+              ]
+            }
+          },
+          {
+            "@type": "MusicGroup",
+            "@id": "https://waveenginemusic.com/#music",
+            "name": "Wave Engine",
+            "url": "https://waveenginemusic.com/music",
+            "genre": ["Cinematic Motivational Music", "Inspirational Soundtracks", "Workout Music"],
+            "sameAs": [
+              "https://open.spotify.com/artist/0iIZ1Eb8hzcsDcjBCyVtmz",
+              "https://music.apple.com/us/artist/wave-engine/6782497667",
+              "https://music.youtube.com/channel/UCOseyu2LocqhcslSYBd1Z-g",
+              "https://music.amazon.com/artists/B0GQNZ9QHP/wave-engine"
+            ]
+          },
+          {
+            "@type": "VideoObject",
+            "name": "Happy 250th",
+            "description": "A patriotic Wave Engine Studio video that received over 1 million views on Facebook within its first two weeks.",
+            "thumbnailUrl": "https://waveenginemusic.com/Images/optimized/happy-250th-poster.jpg",
+            "contentUrl": "https://waveenginemusic.com/Images/optimized/happy-250th.mp4",
+            "uploadDate": "2026-12-31T11:04:59-08:00",
+            "duration": "PT2M",
+            "publisher": { "@id": "https://waveenginemusic.com/#organization" }
+          },
+          {
+            "@type": "VideoObject",
+            "name": "More Than A Flag",
+            "description": "A patriotic Wave Engine Studio video that received over 470,000 views on Facebook.",
+            "thumbnailUrl": "https://waveenginemusic.com/Images/optimized/america-turn-it-up-poster.jpg",
+            "contentUrl": "https://waveenginemusic.com/Images/optimized/america-turn-it-up.mp4",
+            "uploadDate": "2026-12-31T11:04:59-08:00",
+            "duration": "PT1M13S",
+            "publisher": { "@id": "https://waveenginemusic.com/#organization" }
+          },
+          {
+            "@type": "VideoObject",
+            "name": "Eagle Of The Free",
+            "description": "A Wave Engine Studio video that received over 222,000 views on Facebook within its first two weeks.",
+            "thumbnailUrl": "https://waveenginemusic.com/Images/optimized/eagle-of-the-free-poster.jpg",
+            "contentUrl": "https://waveenginemusic.com/Images/optimized/eagle-of-the-free.mp4",
+            "uploadDate": "2026-12-31T12:17:49-08:00",
+            "duration": "PT1M22S",
+            "publisher": { "@id": "https://waveenginemusic.com/#organization" }
+          },
+          {
+            "@type": "VideoObject",
+            "name": "Remember The Name",
+            "description": "A Wave Engine Studio John Wayne tribute video that received over 476,000 views on Facebook.",
+            "thumbnailUrl": "https://waveenginemusic.com/Images/optimized/remember-the-name-poster.jpg",
+            "contentUrl": "https://waveenginemusic.com/Images/optimized/remember-the-name.mp4",
+            "uploadDate": "2026-12-31T12:17:49-08:00",
+            "duration": "PT1M14S",
+            "publisher": { "@id": "https://waveenginemusic.com/#organization" }
+          }
+        ]
       }
     </script>
   </head>

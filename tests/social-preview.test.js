@@ -16,7 +16,7 @@ test("public pages reference the correctly formatted social preview", async () =
 
   for (const page of [
     "index.html", "about.html", "album-generator.html", "apparel.html", "artist.html",
-    "blog.html", "contact.html", "music.html", "stream.html", "legal/policies.html"
+    "blog.html", "contact.html", "jonas-weeks.html", "music.html", "stream.html", "legal/policies.html"
   ]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     for (const tag of [
