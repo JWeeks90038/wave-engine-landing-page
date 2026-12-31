@@ -13,6 +13,7 @@ function visit({ storage = new Map(), reducedMotion = false, storageBlocked = fa
   const warnings = [];
   const document = {
     body: { append(element) { elements.push(element); } },
+    dispatchEvent() {},
     createElement() {
       return {
         setAttribute(name, value) { this[name] = value; },
@@ -32,7 +33,7 @@ function visit({ storage = new Map(), reducedMotion = false, storageBlocked = fa
     setTimeout(callback, delay) { timers.push({ callback, delay }); }
   };
   vm.runInNewContext(source, {
-    document, window, console: { warn: (...args) => warnings.push(args) }
+    document, window, Event, console: { warn: (...args) => warnings.push(args) }
   });
   return { elements, timers, warnings };
 }

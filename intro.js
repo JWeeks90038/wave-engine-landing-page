@@ -25,5 +25,8 @@
     </div>
   `;
   document.body.append(intro);
-  window.setTimeout(() => intro.remove(), 3000);
+  window.setTimeout(() => {
+    intro.remove();
+    document.dispatchEvent(new Event("wave-intro-done"));
+  }, 3000);
 })();

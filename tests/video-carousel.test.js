@@ -18,26 +18,27 @@ function element(children = {}) {
   };
 }
 
-function fakePlayer() {
-  const events = {};
-  const player = {
-    events,
-    playing: false,
-    muted: false,
-    subscribe(name, listener) { events[name] = listener; },
-    play() { this.playing = true; },
-    pause() { this.playing = false; },
-    mute() { this.muted = true; },
-    unmute() { this.muted = false; },
-    isMuted() { return this.muted; },
-    seek() {}
-  };
-  return player;
+function fakeVideo(blockedPlays) {
+  return element({
+    paused: true,
+    muted: true,
+    play() {
+      if (blockedPlays.count > 0) {
+        blockedPlays.count -= 1;
+        return Promise.reject(Object.assign(new Error("blocked"), { name: "NotAllowedError" }));
+      }
+      this.paused = false;
+      return Promise.resolve();
+    },
+    pause() { this.paused = true; }
+  });
 }
 
-function load({ reducedMotion = false } = {}) {
-  const slides = ["first", "second"].map((id) => {
-    const parts = { ".vc-frame": element(), ".vc-select": element(), ".fb-video": { id } };
+function load({ reducedMotion = false, blocked = 0, intro = false } = {}) {
+  const blockedPlays = { count: blocked };
+  const videos = [fakeVideo(blockedPlays), fakeVideo(blockedPlays)];
+  const slides = videos.map((video) => {
+    const parts = { ".vc-frame": element(), ".vc-select": element(), ".vc-video": video };
     return element({ querySelector: (selector) => parts[selector] });
   });
   const lists = { ".vc-slide": slides, ".vc-tab": [element(), element()], ".vc-caption": [element(), element()] };
@@ -46,49 +47,50 @@ function load({ reducedMotion = false } = {}) {
     querySelector: (selector) => single[selector],
     querySelectorAll: (selector) => lists[selector]
   });
-  let ready;
-  const window = {
-    matchMedia: () => ({ matches: reducedMotion }),
-    setInterval() {},
-    FB: {
-      init() {},
-      Event: { subscribe(name, listener) { ready = listener; } },
-      XFBML: { parse() {} }
+  const document = element({
+    querySelector: (selector) => {
+      if (selector === ".video-carousel") return carousel;
+      return selector === ".site-intro" && intro ? element() : null;
     }
-  };
-  const document = {
-    querySelector: (selector) => (selector === ".video-carousel" ? carousel : null),
-    addEventListener() {},
-    createElement: () => ({}),
-    body: { append() {} }
-  };
-  vm.runInNewContext(source, { window, document });
-  window.fbAsyncInit();
-
-  const players = ["first", "second"].map((id) => {
-    const player = fakePlayer();
-    ready({ type: "video", id, instance: player });
-    return player;
   });
-  return { players, sound: single[".vc-sound"], next: single[".vc-next"] };
+  vm.runInNewContext(source, { window: { matchMedia: () => ({ matches: reducedMotion }) }, document });
+
+  return { videos, document, sound: single[".vc-sound"], next: single[".vc-next"] };
 }
 
 test("autoplays muted, advances when a video ends, and carries over sound", () => {
-  const { players: [first, second], sound } = load();
-  assert.deepEqual([first.playing, first.muted, second.playing], [true, true, false]);
+  const { videos: [first, second], sound } = load();
+  assert.deepEqual([first.paused, first.muted, second.paused], [false, true, true]);
 
   sound.listeners.click();
   assert.equal(first.muted, false);
 
-  first.events.finishedPlaying();
-  assert.deepEqual([first.playing, second.playing, second.muted], [false, true, false]);
+  first.listeners.ended();
+  assert.deepEqual([first.paused, second.paused, second.muted], [true, false, false]);
 });
 
 test("reduced motion waits for the visitor to start playback", () => {
-  const { players: [first, second], next, sound } = load({ reducedMotion: true });
+  const { videos: [first, second], next, sound } = load({ reducedMotion: true });
   next.listeners.click();
-  assert.deepEqual([first.playing, second.playing], [false, false]);
+  assert.deepEqual([first.paused, second.paused], [true, true]);
 
   sound.listeners.click();
-  assert.equal(second.playing, true);
+  assert.equal(second.paused, false);
+});
+
+test("waits for the intro screen to finish, then autoplays", () => {
+  const { videos: [first], document } = load({ intro: true });
+  assert.equal(first.paused, true);
+
+  document.listeners["wave-intro-done"]();
+  assert.equal(first.paused, false);
+});
+
+test("starts on the first tap when the device blocks autoplay", async () => {
+  const { videos: [first], document } = load({ blocked: 1 });
+  await new Promise(setImmediate);
+  assert.equal(first.paused, true);
+
+  document.listeners.touchend();
+  assert.equal(first.paused, false);
 });

@@ -7,33 +7,51 @@
   const tabs = Array.from(carousel.querySelectorAll(".vc-tab"));
   const captions = Array.from(carousel.querySelectorAll(".vc-caption"));
   const soundButton = carousel.querySelector(".vc-sound");
-  const players = [];
+  const videos = slides.map((slide) => slide.querySelector(".vc-video"));
   const autoplay = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const intro = document.querySelector(".site-intro");
 
   let active = 0;
   let wantsPlay = autoplay;
   let soundOn = false;
+  let blocked = false;
   let inView = typeof IntersectionObserver !== "function";
-  let introDone = !intro;
+  let introDone = !document.querySelector(".site-intro");
 
   function canPlay() {
     return inView && introDone && !document.hidden;
   }
 
-  function sync() {
-    players.forEach((player, index) => {
-      if (index !== active || !canPlay()) {
-        player.pause();
-      } else if (wantsPlay) {
-        if (soundOn) player.unmute();
-        else player.mute();
-        player.play();
+  function start(video) {
+    const result = video.play();
+    if (!result) return;
+    result.catch((error) => {
+      if (error.name !== "NotAllowedError") return;
+      if (video.muted) {
+        // Some phones (e.g. in low power mode) wait for a first tap.
+        blocked = true;
+      } else {
+        video.muted = true;
+        start(video);
       }
     });
-    soundButton.hidden = !players[active];
+  }
+
+  function updateSoundButton() {
+    soundButton.hidden = false;
     soundButton.textContent = soundOn ? "Mute" : "Tap for sound";
     soundButton.setAttribute("aria-pressed", String(soundOn));
+  }
+
+  function sync() {
+    videos.forEach((video, index) => {
+      if (index !== active || !canPlay()) {
+        video.pause();
+      } else if (wantsPlay) {
+        video.muted = !soundOn;
+        start(video);
+      }
+    });
+    updateSoundButton();
   }
 
   function render() {
@@ -55,49 +73,43 @@
   function show(index) {
     const next = (index + slides.length) % slides.length;
     if (next === active) return;
-    // Keep a choice made with Facebook's own volume control.
-    if (players[active] && wantsPlay && canPlay()) soundOn = !players[active].isMuted();
     active = next;
     wantsPlay = autoplay;
     render();
     sync();
   }
 
-  // Facebook may draw a narrower player than requested, so scale from its real width.
-  function fit(slide) {
-    const frame = slide.querySelector(".vc-frame");
-    const iframe = slide.querySelector("iframe");
-    if (!iframe || typeof ResizeObserver !== "function") return;
-    const observer = new ResizeObserver(() => {
-      if (iframe.offsetWidth) frame.style.setProperty("--vc-scale", String(frame.clientWidth / iframe.offsetWidth));
-    });
-    observer.observe(frame);
-    observer.observe(iframe);
-  }
-
-  function register(index, player) {
-    players[index] = player;
-    fit(slides[index]);
-    player.subscribe("startedPlaying", () => {
+  videos.forEach((video, index) => {
+    video.addEventListener("play", () => {
       if (index === active) wantsPlay = true;
     });
-    player.subscribe("paused", () => {
+    video.addEventListener("pause", () => {
       // Pauses of the visible, active video come from the visitor.
-      if (index === active && canPlay()) wantsPlay = false;
+      if (index === active && canPlay() && video.paused && !video.ended) wantsPlay = false;
     });
-    player.subscribe("finishedPlaying", () => {
+    video.addEventListener("volumechange", () => {
       if (index !== active) return;
-      player.seek(0);
+      soundOn = !video.muted;
+      updateSoundButton();
+    });
+    video.addEventListener("timeupdate", () => {
+      if (index === active && video.duration) {
+        tabs[index].style.setProperty("--vc-progress", String(video.currentTime / video.duration));
+      }
+    });
+    video.addEventListener("ended", () => {
+      if (index !== active) return;
+      video.currentTime = 0;
       if (autoplay) show(active + 1);
     });
-    sync();
-  }
+  });
 
   tabs.forEach((tab, index) => tab.addEventListener("click", () => show(index)));
   slides.forEach((slide, index) => slide.querySelector(".vc-select").addEventListener("click", () => show(index)));
   carousel.querySelector(".vc-previous").addEventListener("click", () => show(active - 1));
   carousel.querySelector(".vc-next").addEventListener("click", () => show(active + 1));
   carousel.addEventListener("keydown", (event) => {
+    if (videos.includes(event.target)) return;
     if (event.key === "ArrowLeft") show(active - 1);
     if (event.key === "ArrowRight") show(active + 1);
   });
@@ -108,45 +120,36 @@
   });
 
   let swipeStart = null;
-  stage.addEventListener("pointerdown", (event) => { swipeStart = event.clientX; });
+  stage.addEventListener("pointerdown", (event) => {
+    // Leave drags on the video's own seek bar alone.
+    const onControls = videos.includes(event.target) && event.target.getBoundingClientRect().bottom - event.clientY < 70;
+    swipeStart = onControls ? null : event.clientX;
+  });
   stage.addEventListener("pointerup", (event) => {
     const distance = swipeStart === null ? 0 : event.clientX - swipeStart;
     swipeStart = null;
     if (Math.abs(distance) > 50) show(active + (distance < 0 ? 1 : -1));
   });
 
-  document.addEventListener("visibilitychange", sync);
-  if (!introDone) {
-    intro.addEventListener("animationend", (event) => {
-      if (event.target !== intro) return;
-      introDone = true;
-      sync();
-    });
+  function retry() {
+    if (!blocked) return;
+    blocked = false;
+    sync();
   }
+  document.addEventListener("click", retry);
+  document.addEventListener("touchend", retry);
+  document.addEventListener("visibilitychange", sync);
+  document.addEventListener("wave-intro-done", () => {
+    introDone = true;
+    sync();
+  });
   if (typeof IntersectionObserver === "function") {
     new IntersectionObserver(([entry]) => {
       inView = entry.intersectionRatio >= 0.5;
       sync();
     }, { threshold: 0.5 }).observe(stage);
   }
-  window.setInterval(() => {
-    const player = players[active];
-    const duration = player && player.getDuration();
-    if (duration) tabs[active].style.setProperty("--vc-progress", String(player.getCurrentPosition() / duration));
-  }, 250);
 
   render();
-
-  window.fbAsyncInit = () => {
-    window.FB.init({ xfbml: false, version: "v24.0" });
-    window.FB.Event.subscribe("xfbml.ready", (message) => {
-      const index = slides.findIndex((slide) => slide.querySelector(".fb-video").id === message.id);
-      if (message.type === "video" && index !== -1) register(index, message.instance);
-    });
-    window.FB.XFBML.parse(carousel);
-  };
-  const sdk = document.createElement("script");
-  sdk.src = "https://connect.facebook.net/en_US/sdk.js";
-  sdk.async = true;
-  document.body.append(sdk);
+  sync();
 })();
