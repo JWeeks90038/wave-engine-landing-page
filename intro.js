@@ -20,7 +20,7 @@
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
         <i></i><i></i><i></i>
       </div>
-      <p class="site-intro-tagline">Soundtracks for the journey.</p>
+      <p class="site-intro-tagline">Cinematic stories. Original soundtracks.</p>
       <div class="site-intro-progress"><span></span></div>
     </div>
   `;

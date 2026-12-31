@@ -41,6 +41,7 @@
   border: 1px solid #a96a63;
   background: linear-gradient(110deg, rgba(89, 39, 37, .88), rgba(31, 28, 27, .96));
 }
+.custom-order-callout + .custom-order-callout { margin-top: -2rem; }
 .custom-order-callout h2 { margin: 0 0 .65rem; font: 800 clamp(1.15rem, 2.5vw, 1.5rem) "Archivo", sans-serif; }
 .custom-order-callout p { max-width: 62rem; margin: 0; color: #f0e9e5; line-height: 1.65; }
 .custom-order-callout a { display: inline-block; margin-top: .9rem; color: #f0b4ab; font-weight: 700; text-underline-offset: .2em; }

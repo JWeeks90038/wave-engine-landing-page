@@ -98,7 +98,7 @@ test("artist support follows the music section", () => {
 
 test("music page starts with the Patriot Collection without artist discovery", () => {
   const music = fs.readFileSync(path.join(root, "music.html"), "utf8");
-  assert.match(music, /<\/nav>\s*<\/header>\s*<main class="page-main">\s*<section id="music-library" class="content-section music-library"/);
+  assert.match(music, /<\/nav>\s*<div class="cover-carousel"[\s\S]*?<\/header>\s*<main class="page-main">\s*<section id="music-library" class="content-section music-library"/);
   assert.match(music, /<h1 id="wave-library-title">The Patriot Collection<\/h1>/);
   assert.doesNotMatch(music, /Become an Artist|artist-discovery|artist-listen\.js/i);
 });

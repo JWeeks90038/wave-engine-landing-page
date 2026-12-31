@@ -1,0 +1,350 @@
+.video-carousel {
+  --vc-width: min(62vw, 360px);
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 1.25rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(30, 215, 96, 0.2), transparent 55%),
+    radial-gradient(ellipse at 80% 90%, rgba(255, 77, 109, 0.14), transparent 50%),
+    var(--surface-strong);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.video-carousel h2 {
+  margin: 0;
+  font-family: "Archivo", sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.1;
+}
+
+.vc-showcase {
+  position: relative;
+  width: 100%;
+}
+
+/* Phones have little side room, so the words run vertically beside the video. */
+.vc-words {
+  position: absolute;
+  top: 0;
+  z-index: 3;
+  height: 100%;
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: "Anton", "Archivo", sans-serif;
+  font-size: min(5.8vw, 2.25rem);
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: vc-words-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.vc-words-left {
+  left: 0.25rem;
+  transform: rotate(180deg);
+  --vc-slide-from: -40px;
+}
+
+.vc-words-right {
+  right: 0.25rem;
+  --vc-slide-from: 40px;
+}
+
+.vc-words span:nth-child(2)::after {
+  content: "\A";
+  white-space: pre;
+}
+
+.vc-words span:nth-child(2) {
+  color: transparent;
+  background: linear-gradient(100deg, #ff4d6d 10%, #fff 50%, #6ea8ff 90%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.vc-words span:nth-child(3) {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text);
+}
+
+.vc-words span:nth-child(4) {
+  color: var(--green);
+  text-shadow: 0 0 30px var(--green-glow);
+}
+
+.vc-stage {
+  position: relative;
+  width: 100%;
+  height: calc(var(--vc-width) * 16 / 9);
+  touch-action: pan-y;
+}
+
+.vc-slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--vc-width);
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) scale(0.6);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), opacity 600ms, visibility 600ms;
+}
+
+.vc-slide.is-active {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 50px var(--green-glow);
+}
+
+.vc-slide.is-previous,
+.vc-slide.is-next {
+  z-index: 1;
+}
+
+.vc-slide.is-previous {
+  transform: translateX(-105%) scale(0.82);
+}
+
+.vc-slide.is-next {
+  transform: translateX(5%) scale(0.82);
+}
+
+.vc-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.vc-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 1rem;
+  text-decoration: underline;
+}
+
+.vc-frame .fb-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 315px;
+  transform: scale(var(--vc-scale, 1));
+  transform-origin: top left;
+}
+
+/* Facebook's wrapper is inline by default, which adds space around the player. */
+.vc-frame .fb-video span,
+.vc-frame .fb-video iframe {
+  display: block;
+}
+
+.vc-frame:has(iframe) .vc-fallback {
+  display: none;
+}
+
+.vc-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.vc-select[hidden],
+.vc-sound[hidden] {
+  display: none;
+}
+
+.vc-arrow,
+.vc-tab {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  background: rgba(5, 8, 22, 0.72);
+  backdrop-filter: blur(14px);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 180ms, background-color 180ms;
+}
+
+.vc-sound {
+  border: 1px solid;
+  font: inherit;
+  cursor: pointer;
+}
+
+.vc-arrow:hover,
+.vc-tab:hover {
+  border-color: var(--green);
+}
+
+.vc-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin-top: -23px;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.vc-previous {
+  left: calc(50% - var(--vc-width) / 2 + 0.4rem);
+}
+
+.vc-next {
+  right: calc(50% - var(--vc-width) / 2 + 0.4rem);
+}
+
+.vc-sound {
+  padding: 0.55rem 1.1rem;
+  border-color: var(--green);
+  border-radius: 999px;
+  color: #04110a;
+  background: var(--green);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.vc-sound:hover {
+  background: #4be884;
+}
+
+.vc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0 0.75rem;
+}
+
+.vc-tab {
+  position: relative;
+  overflow: hidden;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.vc-tab::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--green);
+  transform: scaleX(var(--vc-progress, 0));
+  transform-origin: left;
+}
+
+.vc-tab[aria-current="true"] {
+  border-color: var(--green);
+  background: rgba(30, 215, 96, 0.14);
+}
+
+.vc-captions {
+  display: grid;
+  max-width: 40rem;
+  padding: 0 1rem;
+}
+
+.vc-caption {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.vc-caption.is-active {
+  visibility: visible;
+}
+
+.vc-caption p {
+  margin: 0 0 0.4rem;
+}
+
+.vc-caption a {
+  color: var(--green);
+}
+
+/* Tablets and up: stack the words on either side of the video. */
+@media (min-width: 600px) {
+  .video-carousel {
+    /* Sized so the whole video fits on screen when the page loads. */
+    --vc-width: clamp(220px, calc((100vh - 280px) * 9 / 16), min(360px, 40vw));
+  }
+
+  .vc-words {
+    top: 50%;
+    width: calc(50% - var(--vc-width) / 2 - 1.5rem);
+    height: auto;
+    writing-mode: horizontal-tb;
+    container-type: inline-size;
+  }
+
+  .vc-words span {
+    display: block;
+    font-size: min(20cqw, 6rem);
+  }
+
+  .vc-words span:nth-child(2)::after {
+    content: none;
+  }
+
+  .vc-words-left {
+    left: 0.75rem;
+    text-align: right;
+    transform: translateY(-50%);
+  }
+
+  .vc-words-right {
+    right: 0.75rem;
+    text-align: left;
+    transform: translateY(-50%);
+  }
+}
+
+/* Wide screens have room for the waiting video to peek out. */
+@media (min-width: 1000px) {
+  .vc-words {
+    width: calc(50% - var(--vc-width) * 0.96 - 1.75rem);
+  }
+
+  .vc-slide.is-previous,
+  .vc-slide.is-next {
+    opacity: 0.45;
+    visibility: visible;
+  }
+
+  .vc-previous {
+    left: calc(50% - var(--vc-width) / 2 - 64px);
+  }
+
+  .vc-next {
+    right: calc(50% - var(--vc-width) / 2 - 64px);
+  }
+}
+
+@keyframes vc-words-in {
+  from { opacity: 0; translate: var(--vc-slide-from) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
