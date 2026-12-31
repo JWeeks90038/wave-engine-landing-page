@@ -31,3 +31,9 @@ test("public pages reference the correctly formatted social preview", async () =
     }
   }
 });
+
+test("homepage sharing descriptions use the Wave Engine tagline", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  assert.match(html, /property="og:description"\s+content="CINEMATIC\. PATRIOTIC\. INDEPENDENT\."/);
+  assert.match(html, /name="twitter:description"\s+content="CINEMATIC\. PATRIOTIC\. INDEPENDENT\."/);
+});

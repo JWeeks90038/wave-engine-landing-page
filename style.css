@@ -118,6 +118,7 @@ iframe {
 
 .home-welcome {
   margin: 0;
+  min-height: 1.1em;
   font-family: "Archivo", sans-serif;
   font-size: clamp(0.98rem, 1.6vw, 1.3rem);
   font-weight: 900;
@@ -126,6 +127,20 @@ iframe {
   text-transform: uppercase;
   color: #f6f8ff;
   text-shadow: 0 0 18px rgba(30, 215, 96, 0.18), 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.home-nav-logo {
+  display: block;
+  width: auto;
+  height: 64px;
+  margin-block: -22px;
+}
+
+@media (max-width: 400px) {
+  .home-nav-logo {
+    height: 52px;
+    margin-block: -16px;
+  }
 }
 
 .nav-links {
@@ -477,36 +492,6 @@ iframe {
   text-decoration: underline;
 }
 
-.hero-image-frame {
-  position: relative;
-  margin: 0;
-}
-
-.hero-media {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 2172 / 724;
-  width: 100%;
-  margin-left: 0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius);
-  clip-path: inset(0 round var(--radius));
-  box-shadow: var(--shadow);
-  align-self: start;
-  isolation: isolate;
-  background: #050816;
-}
-
-.hero-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  border-radius: inherit;
-}
-
 .panel-glow {
   position: absolute;
   inset: auto -30% -45% auto;
@@ -807,13 +792,6 @@ main {
     grid-row: 2;
   }
 
-  .hero-media {
-    grid-column: 2;
-    grid-row: 3;
-    justify-self: end;
-    width: min(100%, 760px);
-  }
-
   .hero-content {
     grid-column: 1;
     grid-row: 3;
@@ -823,13 +801,14 @@ main {
   }
 
   .hero-actions {
-    grid-column: 1 / -1;
-    grid-row: 4;
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
   }
 
   .hero-panel {
     grid-column: 1 / -1;
-    grid-row: 5;
+    grid-row: 4;
   }
 }
 
