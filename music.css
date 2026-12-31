@@ -495,3 +495,11 @@ body.artist-custom-theme {
   .music-card.has-cover { grid-template-columns: auto minmax(0, 1fr); }
   .music-cover { width: 180px; }
 }
+@media (min-width: 900px) {
+  #music-tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #music-tracks .music-card { align-content: start; align-items: start; }
+}
+/* Narrower columns put the cover above the details so the player has room. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  #music-tracks .music-card.has-cover { grid-template-columns: minmax(0, 1fr); }
+}
