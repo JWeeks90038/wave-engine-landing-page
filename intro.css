@@ -11,7 +11,7 @@
   background:
     radial-gradient(ellipse at center, rgba(30, 215, 96, 0.13), transparent 55%),
     linear-gradient(rgba(5, 8, 22, 0.8), #050816),
-    url("Images/optimized/4K Wave Engine Image-current.jpg") center / cover;
+    url("Images/optimized/wave-engine-banner.jpg") center / cover;
   animation: intro-exit 3s ease-in forwards;
 }
 

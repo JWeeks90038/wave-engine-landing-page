@@ -358,7 +358,11 @@ test("artist share pages render approved profile metadata and public avatar with
     assert.notEqual(updatedImage, image);
     profile.avatarPath = "";
     const noAvatar = await request(handler, "GET", `/api/artist-profile?page=1&slug=${slug}`);
-    assert.match(noAvatar.body(), /og:image" content="https:\/\/staging\.example\.com\/Images\/wave-engine-social-card-4k-v1\.png"/);
+    assert.match(noAvatar.body(), /og:image" content="https:\/\/staging\.example\.com\/Images\/optimized\/wave-engine-share-v2\.jpg"/);
+    assert.match(noAvatar.body(), /og:image:type" content="image\/jpeg"/);
+    assert.match(noAvatar.body(), /og:image:width" content="1200"/);
+    assert.match(noAvatar.body(), /og:image:height" content="630"/);
+    assert.match(noAvatar.body(), /twitter:card" content="summary_large_image"/);
     profile.status = "pending";
     imageUrl.searchParams.set("variant", "share");
     assert.equal((await request(media, "GET", `${imageUrl.pathname}${imageUrl.search}`)).statusCode, 404);
